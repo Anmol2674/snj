@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %} – {{ title }}{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-hdr"><h2>{{ icon }} {{ title }}</h2><p>Search for an employee to continue.</p></div>
+  <div class="card-body">
+    <form class="search-bar" method="GET">
+      <input type="text" name="q" value="{{ q }}" placeholder="Type name or employee ID…" autofocus/>
+      <button type="submit" class="btn btn-primary btn-sm">🔍 Search</button>
+      {% if q %}<a href="?" class="btn btn-outline btn-sm">✖</a>{% endif %}
+    </form>
+    {% if q %}
+      {% if employees %}
+        {% for e in employees %}
+        <div class="emp-row">
+          {% if e.photo_path %}<img class="emp-thumb" src="/uploads/{{ e.photo_path }}" alt="{{ e.full_name }}"/>
+          {% else %}<div class="emp-thumb-ph">👤</div>{% endif %}
+          <div class="emp-meta">
+            <strong>{{ e.full_name or '—' }}</strong>
+            <span>{{ e.employee_id }} · {{ e.designation or '—' }}</span>
+          </div>
+          <div class="emp-actions">
+            <a href="/employee_info/{{ e.id }}" class="btn btn-outline btn-sm">View</a>
+            <a href="/{{ btn_url }}/{{ e.id }}" class="btn {{ btn_class }} btn-sm">{{ btn_label }}</a>
+          </div>
+        </div>
+        {% endfor %}
+      {% else %}
+        <div class="empty"><span class="big">🔍</span>No results for <strong>"{{ q }}"</strong></div>
+      {% endif %}
+    {% else %}
+      <div class="empty" style="padding:1.5rem 0;"><span style="font-size:2rem;display:block;margin-bottom:6px;">👆</span>Type above to search.</div>
+    {% endif %}
+    <div class="btn-group" style="margin-top:1rem;">
+      <a href="/" class="btn btn-outline">← Home</a>
+      <a href="/employee_list" class="btn btn-outline">👥 All Employees</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

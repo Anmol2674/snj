@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block title %} – Detail: {{ emp.full_name }}{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-hdr" style="display:flex;align-items:center;gap:1rem;">
+    {% if emp.photo_path %}
+      <img src="/uploads/{{ emp.photo_path }}" style="width:64px;height:78px;object-fit:cover;border-radius:8px;border:2px solid var(--lav3);flex-shrink:0;"/>
+    {% else %}
+      <div style="width:64px;height:78px;border-radius:8px;background:var(--lav);border:2px solid var(--lav3);display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0;">👤</div>
+    {% endif %}
+    <div>
+      <h2>{{ emp.full_name }} — Full Record</h2>
+      <p>{{ emp.employee_id }} &nbsp;·&nbsp; Read-only view</p>
+    </div>
+  </div>
+  <div class="card-body">
+
+    <!-- Personal -->
+    <p class="sec-title">📋 Personal Details</p>
+    <div class="info-grid">
+      <div class="info-item"><div class="lbl">Full Name</div><div class="val">{{ emp.full_name or '—' }}</div></div>
+      <div class="info-item"><div class="lbl">Father's / Mother's Name</div><div class="val">{{ emp.fathers_mothers_name or '—' }}</div></div>
+      <div class="info-item"><div class="lbl">Date of Birth</div><div class="val">{{ fmt_date(emp.dob) }} {% if emp.dob %}(Age: {{ age }}){% endif %}</div></div>
+      <div class="info-item"><div class="lbl">Gender</div><div class="val">{{ emp.gender or '—' }}</div></div>
+      <div class="info-item"><div class="lbl">Marital Status</div><div class="val">{{ emp.marital_status or '—' }}</div></div>
+      <div class="info-item"><div class="lbl">Nationality</div><div class="val">{{ emp.nationality or '—' }}</div></div>
+    </div>
+
+    <!-- Contact -->
+    <p class="sec-title">📞 Contact Details</p>
+    <div class="info-grid">
+      <div class="info-item"><div class="lbl">Mobile</div><div class="val">{{ emp.mobile or '—' }}</div></div>
+      <div class="info-item"><div class="lbl">Alt. Mobile</div><div class="val">{{ emp.alt_mobile or '—' }}</div></div>
+      <div class="info-item info-full"><div class="lbl">Email</div><div class="val">{{ emp.email or '—' }}</div></div>
+      <div class="info-item info-full"><div class="lbl">Current Address</div><div class="val">{{ emp.current_address or '—' }}</div></div>
+      <div class="info-item info-full"><div class="lbl">Permanent Address</div><div class="val">{{ emp.permanent_address or '—' }}</div></div>
+    </div>
+
+    <!-- Identity -->
+    <p class="sec-title">🪪 Identity Documents</p>
+    <div class="info-grid">
+      <div class="info-item"><div class="lbl">Aadhaar Number</div><div class="val">{{ emp.aadhar_number or '—' }}</div></div>
+      <div class="info-item"><div class="lbl">Aadhaar / DL File</div><div class="val">
+        {% if emp.aadhar_path %}<a href="/uploads/{{ emp.aadhar_path }}" target="_blank">📄 View</a>{% else %}—{% endif %}
+      </div></div>
+      <div class="info-item"><div class="lbl">PAN Number</div><div class="val">{{ emp.pan_number or '—' }}</div></div>
+      <div class="info-item"><div class="lbl">PAN Card File</div><div class="val">
+        {% if emp.pan_path %}<a href="/uploads/{{ emp.pan_path }}" target="_blank">📄 View</a>{% else %}—{% endif %}
+      </div></div>
+      <div class="info-item info-full"><div class="lbl">Driving Licence</div><div class="val">
+        {% if emp.dl_path %}<a href="/uploads/{{ emp.dl_path }}" target="_blank">📄 View</a>{% else %}—{% endif %}
+      </div></div>
+    </div>
+
+    <!-- Education -->
+    <p class="sec-title">🎓 Education</p>
+    <div class="info-grid">
+      <div class="info-item"><div class="lbl">10th School</div><div class="val">{{ emp.tenth_school or '—' }}</div></div>
+      <div class="info-item"><div class="lbl">10th Year / %</div><div class="val">{{ emp.tenth_year or '—' }} / {{ emp.tenth_percent or '—' }}</div></div>
+      <div class="info-item"><div class="lbl">12th School</div><div class="val">{{ emp.twelfth_school or '—' }}</div></div>
+      <div class="info-item"><div class="lbl">12th Year / %</div><div class="val">{{ emp.twelfth_year or '—' }} / {{ emp.twelfth_percent or '—' }}</div></div>
+      {% if emp.has_diploma %}
+      <div class="info-item"><div class="lbl">Diploma Institution</div><div class="val">{{ emp.diploma_inst or '—' }}</div></div>
+      <div class="info-item"><div class="lbl">Diploma Year / %</div><div class="val">{{ emp.diploma_year or '—' }} / {{ emp.diploma_percent or '—' }}</div></div>
+      {% endif %}
+      {% if emp.degree_type %}
+      <div class="info-item"><div class="lbl">Degree</div><div class="val">{{ emp.degree_type }}</div></div>
+      <div class="info-item"><div class="lbl">Institution</div><div class="val">{{ emp.degree_inst or '—' }}</div></div>
+      <div class="info-item"><div class="lbl">Year / %</div><div class="val">{{ emp.degree_year or '—' }} / {{ emp.degree_percent or '—' }}</div></div>
+      {% endif %}
+    </div>
+
+    <!-- Employment History -->
+    <p class="sec-title">💼 Previous Employment</p>
+    <div class="info-grid">
+      <div class="info-item"><div class="lbl">Company</div><div class="val">{{ emp.prev_company or '—' }}</div></div>
+      <div class="info-item"><div class="lbl">Designation</div><div class="val">{{ emp.prev_designation or '—' }}</div></div>
+      <div class="info-item"><div class="lbl">Experience</div><div class="val">{{ emp.prev_experience or '—' }}</div></div>
+      <div class="info-item"><div class="lbl">UAN / PF</div><div class="val">{{ emp.uan_pf or '—' }}</div></div>
+      <div class="info-item"><div class="lbl">ESIC</div><div class="val">{{ emp.esic or '—' }}</div></div>
+      <div class="info-item"><div class="lbl">Relieving Letter</div><div class="val">{% if emp.relieving_path %}<a href="/uploads/{{ emp.relieving_path }}" target="_blank">📄 View</a>{% else %}—{% endif %}</div></div>
+      <div class="info-item"><div class="lbl">Experience Letter</div><div class="val">{% if emp.experience_path %}<a href="/uploads/{{ emp.experience_path }}" target="_blank">📄 View</a>{% else %}—{% endif %}</div></div>
+    </div>
+    {% if payslips %}
+    <p class="sec-title">💵 Payslips ({{ payslips|length }} month{{ 's' if payslips|length != 1 else '' }})</p>
+    {% for ps in payslips %}
+    <div class="doc-item">
+      <span>💵</span>
+      <span class="doc-name">{{ ps.orig_name }}</span>
+      <a href="/uploads/{{ ps.filename }}" target="_blank">View</a>
+      <small style="color:var(--muted);">{{ ps.uploaded_at[:10] }}</small>
+    </div>
+    {% endfor %}
+    {% endif %}
+    <div style="display:none">
+    </div>
+
+    <!-- Bank -->
+    <p class="sec-title">🏦 Bank Details</p>
+    <div class="info-grid">
+      <div class="info-item"><div class="lbl">Account Holder</div><div class="val">{{ emp.account_holder or '—' }}</div></div>
+      <div class="info-item"><div class="lbl">Bank Name</div><div class="val">{{ emp.bank_name or '—' }}</div></div>
+      <div class="info-item"><div class="lbl">Account Number</div><div class="val">{{ emp.account_number or '—' }}</div></div>
+      <div class="info-item"><div class="lbl">IFSC Code</div><div class="val">{{ emp.ifsc or '—' }}</div></div>
+      <div class="info-item"><div class="lbl">Cheque / Passbook</div><div class="val">{% if emp.cheque_path %}<a href="/uploads/{{ emp.cheque_path }}" target="_blank">📄 View</a>{% else %}—{% endif %}</div></div>
+    </div>
+
+    <!-- Company -->
+    <p class="sec-title">🏢 SNJ Employment</p>
+    <div class="info-grid">
+      <div class="info-item"><div class="lbl">Employee ID</div><div class="val">{{ emp.employee_id or '—' }}</div></div>
+      <div class="info-item"><div class="lbl">Designation</div><div class="val">{{ emp.designation or '—' }}</div></div>
+      <div class="info-item"><div class="lbl">Date of Joining</div><div class="val">{{ fmt_date(emp.joining_date) }}</div></div>
+      <div class="info-item"><div class="lbl">Experience at SNJ</div><div class="val">
+        {% if years == 0 and months == 0 %}Less than a month
+        {% else %}{{ years }} yr{{ 's' if years!=1 else '' }} {{ months }} mo{{ 's' if months!=1 else '' }}{% endif %}
+      </div></div>
+      <div class="info-item"><div class="lbl">Status</div><div class="val">
+        <span class="badge {% if emp._status=='Active' %}badge-active{% else %}badge-inactive{% endif %}">{{ emp._status }}</span>
+      </div></div>
+      {% if emp.leaving_date %}
+      <div class="info-item"><div class="lbl">Date of Leaving</div><div class="val" style="color:var(--danger);">{{ fmt_date(emp.leaving_date) }}</div></div>
+      {% endif %}
+    </div>
+
+    <!-- Extra Docs -->
+    {% if docs %}
+    <p class="sec-title">📎 Additional Documents</p>
+    {% for doc in docs %}
+    <div class="doc-item">
+      <span>📎</span>
+      <span class="doc-name">{{ doc.orig_name }}</span>
+      <a href="/uploads/{{ doc.filename }}" target="_blank">View</a>
+      <small style="color:var(--muted);">{{ doc.uploaded_at[:10] }}</small>
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    <div class="btn-group">
+      <a href="/update_employee/{{ emp.id }}" class="btn btn-primary">✏️ Edit Employee</a>
+      <a href="/print_employee/{{ emp.id }}" class="btn btn-success">🖨️ Download PDF</a>
+      <a href="/employee_info/{{ emp.id }}" class="btn btn-outline">← Summary</a>
+      <a href="/employee_list" class="btn btn-outline">← All Employees</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

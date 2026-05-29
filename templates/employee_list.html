@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %} – Employee Directory{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-hdr"><h2>👥 Employee Directory</h2><p>All registered employees.</p></div>
+  <div class="card-body">
+    <form class="search-bar" method="GET">
+      <input type="text" name="q" value="{{ q }}" placeholder="Search name, designation, ID…"/>
+      <button type="submit" class="btn btn-primary btn-sm">🔍</button>
+      {% if q %}<a href="/employee_list" class="btn btn-outline btn-sm">✖</a>{% endif %}
+    </form>
+    {% if employees %}
+      {% for e in employees %}
+      <div class="emp-row">
+        {% if e.photo_path %}
+          <img class="emp-thumb" src="/uploads/{{ e.photo_path }}" alt="{{ e.full_name }}"/>
+        {% else %}
+          <div class="emp-thumb-ph">👤</div>
+        {% endif %}
+        <div class="emp-meta">
+          <strong>{{ e.full_name or '—' }}</strong>
+          <span>{{ e.employee_id }} · {{ e.designation or '—' }}
+            {% if e['_status']=='Active' %}<span class="badge badge-active" style="margin-left:4px;">Active</span>
+            {% else %}<span class="badge badge-inactive" style="margin-left:4px;">Inactive</span>{% endif %}
+          </span>
+        </div>
+        <div class="emp-actions">
+          <a href="/employee_info/{{ e.id }}" class="btn btn-outline btn-sm">View</a>
+          <a href="/update_employee/{{ e.id }}" class="btn btn-sm" style="background:var(--lav);color:var(--pd);font-weight:600;">Edit</a>
+          <a href="/print_employee/{{ e.id }}" class="btn btn-success btn-sm">PDF</a>
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <div class="empty">
+        <span class="big">{% if q %}🔍{% else %}👥{% endif %}</span>
+        {% if q %}No results for <strong>"{{ q }}"</strong>{% else %}No employees yet. <a href="/new_employee">Add one!</a>{% endif %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

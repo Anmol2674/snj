@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %} – Delete Employee{% endblock %}
+{% block content %}
+<div class="card" style="max-width:500px;margin:0 auto;">
+  <div class="card-hdr" style="background:linear-gradient(135deg,#FFEBEE,#FFCDD2);">
+    <h2 style="color:#C0392B;">🗑️ Delete Employee</h2>
+    <p style="color:#E57373;">This action is permanent and cannot be undone.</p>
+  </div>
+  <div class="card-body" style="text-align:center;">
+    <div style="font-size:3rem;margin-bottom:1rem;">⚠️</div>
+    <p style="font-size:1.05rem;margin-bottom:0.5rem;">Are you sure you want to delete:</p>
+    <p style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--pd);font-weight:700;margin-bottom:0.3rem;">{{ emp.full_name }}</p>
+    <p style="color:var(--muted);font-size:0.88rem;margin-bottom:1.5rem;">{{ emp.employee_id }} · {{ emp.designation or '—' }}</p>
+    <p style="font-size:0.85rem;color:var(--danger);margin-bottom:1.5rem;">All employee data and uploaded files will be permanently removed.</p>
+    <form method="POST" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+      <button type="submit" class="btn btn-danger">Yes, Delete Permanently</button>
+      <a href="/employee_info/{{ emp.id }}" class="btn btn-outline">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

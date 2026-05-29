@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>SNJ Workforce — Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'DM Sans',sans-serif;min-height:100vh;
+  background:linear-gradient(160deg,#E2D8F5 0%,#D4C4EE 30%,#C8B4E8 60%,#BDA4DF 100%);
+  display:flex;align-items:center;justify-content:center;
+}
+.login-box{
+  background:rgba(255,255,255,0.92);backdrop-filter:blur(12px);
+  border-radius:24px;padding:2.5rem 2rem;width:100%;max-width:380px;
+  box-shadow:0 20px 60px rgba(74,45,111,0.25);
+  border:1px solid rgba(255,255,255,0.6);
+  animation:fadeUp 0.5s ease;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.logo{text-align:center;margin-bottom:1.8rem;}
+.logo .circle{
+  width:80px;height:80px;border-radius:50%;margin:0 auto 1rem;
+  background:linear-gradient(135deg,#4A2D6F,#9B7DC8);
+  display:flex;align-items:center;justify-content:center;font-size:2rem;
+  box-shadow:0 8px 24px rgba(74,45,111,0.3);
+}
+.logo h1{font-family:'Playfair Display',serif;font-size:1.5rem;color:#4A2D6F;letter-spacing:1px;}
+.logo p{font-size:0.82rem;color:#7A6B90;margin-top:3px;}
+.form-group{margin-bottom:1.1rem;}
+.form-group label{display:block;font-size:0.78rem;font-weight:600;color:#7B5EA7;
+  text-transform:uppercase;letter-spacing:0.4px;margin-bottom:5px;}
+.form-group input{
+  width:100%;border:1.5px solid #D8CCF0;border-radius:10px;
+  padding:11px 14px;font-size:0.92rem;font-family:inherit;color:#2C1E3E;
+  background:#fff;outline:none;transition:all 0.18s;
+}
+.form-group input:focus{border-color:#7B5EA7;box-shadow:0 0 0 3px rgba(123,94,167,0.14);}
+.btn-login{
+  width:100%;padding:12px;border:none;border-radius:10px;
+  background:linear-gradient(135deg,#4A2D6F,#7B5EA7);color:#fff;
+  font-size:0.95rem;font-weight:700;font-family:inherit;cursor:pointer;
+  transition:all 0.18s;margin-top:0.5rem;
+  box-shadow:0 4px 16px rgba(74,45,111,0.3);
+}
+.btn-login:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(74,45,111,0.4);}
+.error{background:#FFEBEE;border:1px solid #FFCDD2;border-radius:8px;
+  padding:10px 14px;color:#C62828;font-size:0.85rem;margin-bottom:1rem;text-align:center;}
+.footer{text-align:center;margin-top:1.2rem;font-size:0.78rem;color:#7A6B90;}
+</style>
+</head>
+<body>
+<div class="login-box">
+  <div class="logo">
+    <div class="circle">🏢</div>
+    <h1>SNJ WORKFORCE</h1>
+    <p>Employee Management System</p>
+  </div>
+  {% if error %}
+  <div class="error">⚠️ {{ error }}</div>
+  {% endif %}
+  <form method="POST" autocomplete="off">
+    <div class="form-group">
+      <label>Username</label>
+      <input type="text" name="username" required autofocus autocomplete="off"/>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" name="password" required autocomplete="off"/>
+    </div>
+    <button type="submit" class="btn-login">🔐 Login</button>
+  </form>
+  <div class="footer">SNJ Workforce v3 · Secure Access</div>
+</div>
+</body>
+</html>

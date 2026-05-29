@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %} – {{ emp.full_name }}{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-hdr" style="display:flex;align-items:center;gap:1rem;">
+    {% if emp.photo_path %}
+      <img src="/uploads/{{ emp.photo_path }}" style="width:64px;height:78px;object-fit:cover;border-radius:8px;border:2px solid var(--lav3);flex-shrink:0;"/>
+    {% else %}
+      <div style="width:64px;height:78px;border-radius:8px;background:var(--lav);border:2px solid var(--lav3);display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0;">👤</div>
+    {% endif %}
+    <div>
+      <h2>{{ emp.full_name or '—' }}</h2>
+      <p>{{ emp.employee_id }} &nbsp;·&nbsp; {{ emp.designation or '—' }}
+        &nbsp;
+        {% if emp._status == 'Active' %}
+          <span class="badge badge-active">{{ emp._status }}</span>
+        {% else %}
+          <span class="badge badge-inactive">{{ emp._status }}</span>
+        {% endif %}
+      </p>
+    </div>
+  </div>
+  <div class="card-body">
+
+    <div class="info-grid">
+      <div class="info-item">
+        <div class="lbl">Full Name</div>
+        <div class="val">{{ emp.full_name or '—' }}</div>
+      </div>
+      <div class="info-item">
+        <div class="lbl">Phone</div>
+        <div class="val">{{ emp.mobile or '—' }}</div>
+      </div>
+      <div class="info-item">
+        <div class="lbl">Email</div>
+        <div class="val">{{ emp.email or '—' }}</div>
+      </div>
+      <div class="info-item">
+        <div class="lbl">Date of Birth</div>
+        <div class="val">{{ fmt_date(emp.dob) }}
+          {% if emp.dob %}<span style="color:var(--muted);font-size:0.82rem;"> (Age: {{ age }})</span>{% endif %}
+        </div>
+      </div>
+      <div class="info-item info-full">
+        <div class="lbl">Current Address</div>
+        <div class="val">{{ emp.current_address or '—' }}</div>
+      </div>
+      <div class="info-item">
+        <div class="lbl">Aadhaar No</div>
+        <div class="val">
+          {% if emp.aadhar_number %}
+            {{ emp.aadhar_number[:4] }}–{{ emp.aadhar_number[4:8] }}–{{ emp.aadhar_number[8:] }}
+          {% else %}—{% endif %}
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="lbl">PAN No</div>
+        <div class="val">{{ emp.pan_number or '—' }}</div>
+      </div>
+      <div class="info-item">
+        <div class="lbl">Qualification</div>
+        <div class="val">
+          {% if emp.degree_type %}{{ emp.degree_type }}
+          {% elif emp.has_diploma %}Diploma
+          {% elif emp.twelfth_school %}12th Pass
+          {% elif emp.tenth_school %}10th Pass
+          {% else %}—{% endif %}
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="lbl">Date of Joining</div>
+        <div class="val">{{ fmt_date(emp.joining_date) }}</div>
+      </div>
+      <div class="info-item">
+        <div class="lbl">Designation</div>
+        <div class="val">{{ emp.designation or '—' }}</div>
+      </div>
+      <div class="info-item">
+        <div class="lbl">Experience</div>
+        <div class="val">
+          {% if years == 0 and months == 0 %}Less than a month
+          {% else %}{{ years }} yr{{ 's' if years != 1 else '' }} {{ months }} mo{{ 's' if months != 1 else '' }}{% endif %}
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="lbl">Bank A/C</div>
+        <div class="val">
+          {% if emp.account_number %}
+            {{ emp.bank_name or '' }} – ****{{ emp.account_number[-4:] }}
+          {% else %}—{% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-group">
+      <a href="/employee_detail/{{ emp.id }}" class="btn btn-outline">🔍 Detailed View</a>
+      <a href="/update_employee/{{ emp.id }}" class="btn btn-primary">✏️ Edit</a>
+      <a href="/print_employee/{{ emp.id }}" class="btn btn-success">🖨️ PDF</a>
+      <a href="/employee_list" class="btn btn-outline">← Back</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

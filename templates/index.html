@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>SNJ Workforce</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --lav:#E8E0F5;--lav2:#D5C8EE;--lav3:#C0A8E0;--lav4:#A885CC;
+  --pd:#4A2D6F;--pm:#7B5EA7;--pl:#9B7DC8;
+  --bg:#EDE6F7;--border:#D8CCF0;
+  --text:#2C1E3E;--muted:#7A6B90;
+}
+body{font-family:'DM Sans',sans-serif;min-height:100vh;
+  background:linear-gradient(160deg,#E2D8F5 0%,#D4C4EE 30%,#C8B4E8 60%,#BDA4DF 100%);
+  display:flex;flex-direction:column;}
+
+/* ── HEADER ── */
+header{
+  background:rgba(74,45,111,0.92);backdrop-filter:blur(12px);
+  padding:0 2.5rem;display:flex;align-items:center;justify-content:space-between;
+  min-height:66px;box-shadow:0 2px 20px rgba(74,45,111,0.35);
+  position:sticky;top:0;z-index:1000;
+}
+.brand .co{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:700;
+  color:#fff;letter-spacing:1.5px;}
+.brand .gr{font-size:0.78rem;color:#C9B8E8;font-weight:300;}
+.hdr-right{display:flex;align-items:center;gap:10px;}
+.menu-toggle{background:none;border:1.5px solid rgba(255,255,255,0.4);border-radius:8px;
+  padding:8px 11px;cursor:pointer;display:flex;flex-direction:column;gap:4px;}
+.menu-toggle span{display:block;width:18px;height:2px;background:#fff;border-radius:2px;transition:all 0.28s;}
+.menu-toggle.open span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+.menu-toggle.open span:nth-child(2){opacity:0;}
+.menu-toggle.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+.nav-wrap{position:relative;}
+.nav-drop{display:none;position:absolute;top:calc(100% + 10px);right:0;background:#fff;
+  border-radius:14px;min-width:230px;box-shadow:0 8px 36px rgba(74,45,111,0.22);
+  border:1px solid #D8CCF0;overflow:hidden;animation:dropIn 0.18s ease;z-index:9999;}
+.nav-drop.show{display:block;}
+@keyframes dropIn{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:translateY(0);}}
+.nav-drop a{display:flex;align-items:center;gap:10px;padding:13px 18px;color:#2C1E3E;
+  text-decoration:none;font-size:0.88rem;font-weight:500;border-bottom:1px solid #E8E0F5;transition:background 0.14s;}
+.nav-drop a:last-child{border-bottom:none;}
+.nav-drop a:hover{background:#E8E0F5;color:#4A2D6F;}
+.nav-drop a.danger-link:hover{background:#FFEBEE;color:#C0392B;}
+.nav-drop a .ico{font-size:1.05rem;width:22px;text-align:center;}
+
+/* ── HERO ── */
+.hero{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:3rem 2rem;position:relative;overflow:hidden;
+}
+/* decorative circles */
+.hero::before,.hero::after{
+  content:'';position:absolute;border-radius:50%;
+  background:rgba(255,255,255,0.12);
+}
+.hero::before{width:500px;height:500px;top:-120px;right:-150px;}
+.hero::after{width:380px;height:380px;bottom:-100px;left:-120px;}
+.deco1,.deco2,.deco3{position:absolute;border-radius:50%;background:rgba(255,255,255,0.08);}
+.deco1{width:250px;height:250px;top:10%;left:5%;}
+.deco2{width:180px;height:180px;bottom:15%;right:8%;}
+.deco3{width:120px;height:120px;top:60%;left:40%;}
+
+.hero-inner{position:relative;z-index:1;}
+
+/* Logo circle */
+.logo-circle{
+  width:120px;height:120px;border-radius:50%;margin:0 auto 1.5rem;
+  background:rgba(255,255,255,0.25);backdrop-filter:blur(8px);
+  border:3px solid rgba(255,255,255,0.5);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 32px rgba(74,45,111,0.25);
+  animation:float 3.5s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+.logo-circle span{font-size:3rem;}
+
+.hero h1{
+  font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:700;
+  color:#fff;text-shadow:0 2px 12px rgba(74,45,111,0.4);
+  letter-spacing:2px;margin-bottom:0.5rem;
+  animation:fadeUp 0.7s ease both;
+}
+.hero .greeting{
+  font-size:2rem;color:rgba(255,255,255,0.95);font-weight:300;
+  margin-bottom:2.5rem;letter-spacing:1px;
+  animation:fadeUp 0.7s 0.15s ease both;
+}
+.hero .greeting em{font-style:normal;font-weight:700;color:#fff;font-family:"Dancing Script",cursive;font-size:1.3em;text-shadow:0 2px 8px rgba(74,45,111,0.3);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* Action cards */
+.action-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:1rem;max-width:700px;width:100%;
+  animation:fadeUp 0.7s 0.3s ease both;
+}
+.action-card{
+  background:rgba(255,255,255,0.22);backdrop-filter:blur(8px);
+  border:1.5px solid rgba(255,255,255,0.4);border-radius:16px;
+  padding:1.3rem 1rem;text-align:center;text-decoration:none;color:#fff;
+  transition:all 0.22s;display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+.action-card:hover{background:rgba(255,255,255,0.32);transform:translateY(-3px);
+  box-shadow:0 8px 28px rgba(74,45,111,0.25);}
+.action-card .ac-icon{font-size:1.8rem;}
+.action-card .ac-label{font-size:0.85rem;font-weight:600;letter-spacing:0.3px;}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="co">SNJ WORKFORCE</span>
+    
+  </div>
+  <div class="hdr-right">
+    <div class="nav-wrap">
+      <button class="menu-toggle" id="menuBtn" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-drop" id="navDrop">
+        <a href="/new_employee"><span class="ico">➕</span>New Employee</a>
+        <a href="/update_employee_search"><span class="ico">✏️</span>Update Employee Info</a>
+        <a href="/employee_list"><span class="ico">👥</span>Employee Info</a>
+        <a href="/print_employee_search"><span class="ico">🖨️</span>Print Details</a>
+        <a href="/delete_employee_search" class="danger-link"><span class="ico">🗑️</span>Delete Employee</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="deco1"></div><div class="deco2"></div><div class="deco3"></div>
+  <div class="hero-inner">
+    <div class="logo-circle"><span>🏢</span></div>
+    <h1>SNJ WORKFORCE</h1>
+    <p class="greeting">Hi <em>Akshaya</em> 👋</p>
+    <div class="action-grid">
+      <a class="action-card" href="/new_employee">
+        <span class="ac-icon">➕</span>
+        <span class="ac-label">New Employee</span>
+      </a>
+      <a class="action-card" href="/employee_list">
+        <span class="ac-icon">👥</span>
+        <span class="ac-label">Employee Info</span>
+      </a>
+      <a class="action-card" href="/update_employee_search">
+        <span class="ac-icon">✏️</span>
+        <span class="ac-label">Update Info</span>
+      </a>
+      <a class="action-card" href="/print_employee_search">
+        <span class="ac-icon">🖨️</span>
+        <span class="ac-label">Print Details</span>
+      </a>
+      <a class="action-card" href="/delete_employee_search">
+        <span class="ac-icon">🗑️</span>
+        <span class="ac-label">Delete Employee</span>
+      </a>
+    </div>
+  </div>
+</div>
+<script>
+function toggleMenu(){
+  document.getElementById('menuBtn').classList.toggle('open');
+  document.getElementById('navDrop').classList.toggle('show');
+}
+document.addEventListener('click',function(e){
+  if(!document.getElementById('menuBtn').contains(e.target)&&
+     !document.getElementById('navDrop').contains(e.target)){
+    document.getElementById('menuBtn').classList.remove('open');
+    document.getElementById('navDrop').classList.remove('show');
+  }
+});
+</script>
+</body>
+</html>

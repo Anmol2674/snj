@@ -1,0 +1,214 @@
+{% extends "base.html" %}
+{% block title %} – Update {{ emp.full_name }}{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-hdr">
+    <h2>✏️ Update Employee — {{ emp.full_name }}</h2>
+    <p>{{ emp.employee_id }} · Edit fields below. Leave file fields empty to keep existing files.</p>
+  </div>
+  <div class="card-body">
+    <form method="POST" enctype="multipart/form-data" autocomplete="off">
+
+      <!-- Personal -->
+      <div class="pg-title">👤 Personal Details</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Photo — Upload New to Replace</label>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            {% if emp.photo_path %}
+              <img src="/uploads/{{ emp.photo_path }}" id="curPhoto" style="width:56px;height:68px;object-fit:cover;border-radius:7px;border:2px solid var(--lav3);"/>
+            {% else %}
+              <div style="width:56px;height:68px;background:var(--lav);border-radius:7px;border:2px solid var(--lav3);display:flex;align-items:center;justify-content:center;font-size:1.5rem;">👤</div>
+            {% endif %}
+            <input type="file" name="photo" accept="image/*" onchange="previewNew(this,'curPhoto')"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" name="full_name" value="{{ emp.full_name or '' }}" required autocomplete="off"/>
+        </div>
+        <div class="form-group">
+          <label>Father's / Mother's Name</label>
+          <input type="text" name="fathers_mothers_name" value="{{ emp.fathers_mothers_name or '' }}" autocomplete="off"/>
+        </div>
+        <div class="form-group">
+          <label>Date of Birth</label>
+          <input type="date" name="dob" value="{{ emp.dob or '' }}"/>
+        </div>
+        <div class="form-group">
+          <label>Gender</label>
+          <select name="gender">
+            <option value="">— Select —</option>
+            <option {% if emp.gender=='Male' %}selected{% endif %}>Male</option>
+            <option {% if emp.gender=='Female' %}selected{% endif %}>Female</option>
+            <option {% if emp.gender=='Other' %}selected{% endif %}>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Marital Status</label>
+          <select name="marital_status">
+            <option value="">— Select —</option>
+            <option {% if emp.marital_status=='Single' %}selected{% endif %}>Single</option>
+            <option {% if emp.marital_status=='Married' %}selected{% endif %}>Married</option>
+            <option {% if emp.marital_status=='Divorced' %}selected{% endif %}>Divorced</option>
+            <option {% if emp.marital_status=='Widowed' %}selected{% endif %}>Widowed</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Nationality</label>
+          <input type="text" name="nationality" value="{{ emp.nationality or '' }}" autocomplete="off"/>
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <div class="pg-title">📞 Contact Details</div>
+      <div class="form-grid">
+        <div class="form-group"><label>Mobile</label><input type="tel" name="mobile" value="{{ emp.mobile or '' }}" autocomplete="off"/></div>
+        <div class="form-group"><label>Alt. Mobile</label><input type="tel" name="alt_mobile" value="{{ emp.alt_mobile or '' }}" autocomplete="off"/></div>
+        <div class="form-group form-full"><label>Email</label><input type="email" name="email" value="{{ emp.email or '' }}" autocomplete="off"/></div>
+        <div class="form-group form-full">
+          <label>Current Address</label>
+          <textarea name="current_address" id="cur_addr">{{ emp.current_address or '' }}</textarea>
+        </div>
+        <div class="form-group form-full">
+          <div class="toggle-row">
+            <input type="checkbox" id="sameAddr" name="perm_same_current" value="yes" onchange="copyAddress(this)"/>
+            <label for="sameAddr">Permanent same as Current</label>
+          </div>
+          <label>Permanent Address</label>
+          <textarea name="permanent_address" id="perm_addr">{{ emp.permanent_address or '' }}</textarea>
+        </div>
+      </div>
+
+      <!-- Identity -->
+      <div class="pg-title">🪪 Identity Documents</div>
+      <div class="form-grid">
+        <div class="form-group"><label>Aadhaar Number</label><input type="text" name="aadhar_number" value="{{ emp.aadhar_number or '' }}" autocomplete="off"/></div>
+        <div class="form-group">
+          <label>Aadhaar / DL File — Replace</label>
+          {% if emp.aadhar_path %}<a href="/uploads/{{ emp.aadhar_path }}" target="_blank" style="font-size:0.8rem;color:var(--pm);">Current file</a>{% endif %}
+          <div class="file-zone"><input type="file" name="aadhar_file" accept=".pdf,.jpg,.jpeg,.png"/></div>
+        </div>
+        <div class="form-group"><label>PAN Number</label><input type="text" name="pan_number" value="{{ emp.pan_number or '' }}" style="text-transform:uppercase;" autocomplete="off"/></div>
+        <div class="form-group">
+          <label>PAN File — Replace</label>
+          {% if emp.pan_path %}<a href="/uploads/{{ emp.pan_path }}" target="_blank" style="font-size:0.8rem;color:var(--pm);">Current file</a>{% endif %}
+          <div class="file-zone"><input type="file" name="pan_file" accept=".pdf,.jpg,.jpeg,.png"/></div>
+        </div>
+      </div>
+
+      <!-- Employment -->
+      <div class="pg-title">💼 Employment Info</div>
+      <div class="form-grid">
+        <div class="form-group"><label>Designation</label><input type="text" name="designation" value="{{ emp.designation or '' }}" autocomplete="off"/></div>
+        <div class="form-group">
+          <label>Status</label>
+          <select name="status">
+            <option {% if emp.status=='Active' %}selected{% endif %}>Active</option>
+            <option {% if emp.status=='Inactive' %}selected{% endif %}>Inactive</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Leaving Date <span style="font-weight:400;color:var(--muted);">(if applicable)</span></label>
+          <input type="date" name="leaving_date" value="{{ emp.leaving_date or '' }}"/>
+        </div>
+        <div class="form-group"><label>Previous Company</label><input type="text" name="prev_company" value="{{ emp.prev_company or '' }}" autocomplete="off"/></div>
+        <div class="form-group"><label>Prev. Designation</label><input type="text" name="prev_designation" value="{{ emp.prev_designation or '' }}" autocomplete="off"/></div>
+        <div class="form-group"><label>Prev. Experience</label><input type="text" name="prev_experience" value="{{ emp.prev_experience or '' }}" autocomplete="off"/></div>
+        <div class="form-group"><label>UAN / PF</label><input type="text" name="uan_pf" value="{{ emp.uan_pf or '' }}" autocomplete="off"/></div>
+        <div class="form-group"><label>ESIC</label><input type="text" name="esic" value="{{ emp.esic or '' }}" autocomplete="off"/></div>
+        <div class="form-group">
+          <label>Relieving Letter — Replace</label>
+          {% if emp.relieving_path %}<a href="/uploads/{{ emp.relieving_path }}" target="_blank" style="font-size:0.8rem;color:var(--pm);">Current file</a>{% endif %}
+          <div class="file-zone"><input type="file" name="relieving_file" accept=".pdf"/></div>
+        </div>
+        <div class="form-group">
+          <label>Experience Letter — Replace</label>
+          {% if emp.experience_path %}<a href="/uploads/{{ emp.experience_path }}" target="_blank" style="font-size:0.8rem;color:var(--pm);">Current file</a>{% endif %}
+          <div class="file-zone"><input type="file" name="experience_file" accept=".pdf"/></div>
+        </div>
+        <!-- Payslips -->
+        <div class="form-group form-full" style="margin-top:0.8rem;">
+          <label>Upload New Payslips (multiple months at once)</label>
+          <div class="file-zone">
+            <input type="file" name="payslip_files" multiple accept=".pdf"/>
+            <div class="fz-label">Select multiple PDFs — each = one month. They'll be added to existing payslips.</div>
+          </div>
+        </div>
+        {% if payslips %}
+        <div style="margin-top:0.8rem;">
+          <label style="font-size:0.78rem;font-weight:600;color:var(--pm);text-transform:uppercase;letter-spacing:0.4px;">
+            Existing Payslips ({{ payslips|length }} month{{ 's' if payslips|length != 1 else '' }}) — Check to delete
+          </label>
+          {% for ps in payslips %}
+          <div class="doc-item" style="margin-top:6px;">
+            <input type="checkbox" name="delete_payslips" value="{{ ps.id }}" style="accent-color:var(--danger);"/>
+            <span class="doc-name">💵 {{ ps.orig_name }}</span>
+            <a href="/uploads/{{ ps.filename }}" target="_blank">View</a>
+            <small style="color:var(--muted);">{{ ps.uploaded_at[:10] }}</small>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+
+      <!-- Bank -->
+      <div class="pg-title">🏦 Bank Details</div>
+      <div class="form-grid">
+        <div class="form-group"><label>Account Holder</label><input type="text" name="account_holder" value="{{ emp.account_holder or '' }}" autocomplete="off"/></div>
+        <div class="form-group"><label>Bank Name</label><input type="text" name="bank_name" value="{{ emp.bank_name or '' }}" autocomplete="off"/></div>
+        <div class="form-group"><label>Account Number</label><input type="text" name="account_number" value="{{ emp.account_number or '' }}" autocomplete="off"/></div>
+        <div class="form-group"><label>IFSC Code</label><input type="text" name="ifsc" value="{{ emp.ifsc or '' }}" style="text-transform:uppercase;" autocomplete="off"/></div>
+        <div class="form-group form-full">
+          <label>Cheque / Passbook — Replace</label>
+          {% if emp.cheque_path %}<a href="/uploads/{{ emp.cheque_path }}" target="_blank" style="font-size:0.8rem;color:var(--pm);">Current file</a>{% endif %}
+          <div class="file-zone"><input type="file" name="cheque_file" accept=".pdf,.jpg,.jpeg,.png"/></div>
+        </div>
+      </div>
+
+      <!-- Extra Docs -->
+      {% if docs %}
+      <div class="pg-title">📎 Existing Extra Documents</div>
+      <p style="font-size:0.82rem;color:var(--muted);margin-bottom:8px;">Check to <strong style="color:var(--danger);">delete</strong>:</p>
+      {% for doc in docs %}
+      <div class="doc-item">
+        <input type="checkbox" name="delete_docs" value="{{ doc.id }}" style="accent-color:var(--danger);"/>
+        <span class="doc-name">{{ doc.orig_name }}</span>
+        <a href="/uploads/{{ doc.filename }}" target="_blank">View</a>
+      </div>
+      {% endfor %}
+      {% endif %}
+
+      <div class="pg-title">📤 Upload Additional Documents</div>
+      <div class="file-zone">
+        <input type="file" name="extra_docs" multiple accept=".jpg,.jpeg,.png,.pdf,.doc,.docx,.xls,.xlsx,.txt"/>
+        <div class="fz-label">Multiple files allowed</div>
+      </div>
+
+      <div class="btn-group">
+        <button type="submit" class="btn btn-primary">💾 Save Changes</button>
+        <a href="/employee_info/{{ emp.id }}" class="btn btn-outline">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+function previewNew(input,imgId){
+  if(input.files&&input.files[0]){
+    const r=new FileReader();
+    r.onload=e=>{const el=document.getElementById(imgId);if(el)el.src=e.target.result;};
+    r.readAsDataURL(input.files[0]);
+  }
+}
+function copyAddress(cb){
+  const perm=document.getElementById('perm_addr');
+  if(cb.checked) perm.value=document.getElementById('cur_addr').value;
+}
+document.getElementById('cur_addr').addEventListener('input',function(){
+  if(document.getElementById('sameAddr').checked)
+    document.getElementById('perm_addr').value=this.value;
+});
+</script>
+{% endblock %}
